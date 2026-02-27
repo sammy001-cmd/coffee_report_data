@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Analytics – Premium Dashboard</title>
+
+<style>
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+  min-height: 100vh;
+  background: linear-gradient(-45deg,
+    #1b0f0a,
+    #2e1b16,
+    #4e342e,
+    #6f4e37
+  );
+  background-size: 500% 500%;
+  animation: bgMove 20s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ================= LOADING SCREEN ================= */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: #1b0f0a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99;
+  animation: loaderFade 2.8s forwards;
+}
+
+.loader h2 {
+  color: #ffcc80;
+  letter-spacing: 4px;
+  animation: pulse 1.2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@keyframes loaderFade {
+  0% { opacity: 1; }
+  80% { opacity: 1; }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ================= COFFEE STEAM ================= */
+.steam {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle,
+    rgba(255,255,255,0.18),
+    transparent 70%
+  );
+  filter: blur(22px);
+  animation: steamRise 7s infinite ease-in-out;
+}
+
+.steam.one { left: 12%; animation-delay: 0s; }
+.steam.two { right: 12%; animation-delay: 3s; }
+
+@keyframes steamRise {
+  0% { transform: translateY(60px); opacity: 0; }
+  50% { opacity: .6; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}
+
+/* ================= FLOATING BEANS ================= */
+.bean {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #3e2723;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 0 rgba(0,0,0,.4);
+  animation: floatBeans 14s linear infinite;
+  opacity: .7;
+}
+
+.bean:nth-child(1) { left: 20%; animation-delay: 0s; }
+.bean:nth-child(2) { left: 40%; animation-delay: 4s; }
+.bean:nth-child(3) { left: 65%; animation-delay: 8s; }
+
+@keyframes floatBeans {
+  0% { transform: translateY(120vh) rotate(0deg); }
+  100% { transform: translateY(-20vh) rotate(360deg); }
+}
+
+/* ================= DASHBOARD CARD ================= */
+.dashboard {
+  width: 94%;
+  max-width: 1280px;
+  padding: 32px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 40px 90px rgba(0,0,0,.65),
+    inset 0 0 0 1px rgba(255,204,128,.25);
+  animation: reveal 1.4s ease forwards;
+  opacity: 0;
+  transform: translateY(40px) scale(.97);
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================= HEADER ================= */
+.dashboard h1 {
+  text-align: center;
+  color: #ffe0b2;
+  font-size: 36px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  text-shadow: 0 10px 25px rgba(0,0,0,.6);
+}
+
+.dashboard p {
+  text-align: center;
+  color: #d7ccc8;
+  margin-bottom: 22px;
+  letter-spacing: 1px;
+}
+
+/* ================= IFRAME ================= */
+iframe {
+  width: 100%;
+  height: 660px;
+  border: none;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 25px 55px rgba(0,0,0,.75);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  iframe { height: 460px; }
+  .dashboard h1 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader">
+  <h2>BREWING INSIGHTS ☕</h2>
+</div>
+
+<!-- Effects -->
+<div class="steam one"></div>
+<div class="steam two"></div>
+
+<div class="bean"></div>
+<div class="bean"></div>
+<div class="bean"></div>
+
+<!-- Dashboard -->
+<div class="dashboard">
+  <h1>☕ Coffee Sales Intelligence</h1>
+  <p>Premium Data • Smarter Decisions</p>
+
+<iframe
+  title="Coffee Analytics Dashboard"
+  src="https://app.powerbi.com/view?r=eyJrIjoiNGZmZjYxODctY2Y3YS00NGIwLTgzNDYtYWRkMTZhMGJhYmQyIiwidCI6IjIzYWRiODcyLTkyYWUtNDIwMC1hYjU1LTQ2ZTRmZjQzMTBlNCJ9"
+  allowfullscreen>
+</iframe>
+</div>
+
+</body>
+</html> 
